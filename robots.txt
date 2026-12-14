@@ -1,0 +1,7 @@
+# MAQUETTE : le site est fermé aux moteurs de recherche tant qu'il n'est pas validé.
+# À la mise en ligne, remplacer les deux lignes ci-dessous par :
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://[adresse du site]/sitemap.xml
+User-agent: *
+Disallow: /

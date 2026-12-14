@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EP SERVICE | Démolition, évacuation et espaces verts à Lyon</title>
+<meta name="description" content="EP SERVICE, à Craponne : démolition, terrassement, évacuation des gravats et des végétaux, entretien des espaces verts à Lyon et dans ses alentours. Devis sur demande au 07 69 85 16 48.">
+<!-- Maquette : le site ne doit pas apparaître dans Google tant qu'il n'est pas validé. À retirer à la mise en ligne. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090B0A">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="icon" href="medias/logo/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="medias/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="medias/logo/favicon-192.png">
+<link rel="apple-touch-icon" href="medias/logo/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="EP SERVICE">
+<meta property="og:title" content="EP SERVICE | Démolition, évacuation et espaces verts à Lyon">
+<meta property="og:description" content="Démolition, terrassement, évacuation des gravats et des végétaux, entretien des espaces verts à Lyon et dans ses alentours.">
+<!-- À la mise en ligne : mettre ici l'adresse complète de l'image (https://.../medias/partage.jpg) et ajouter og:url. -->
+<meta property="og:image" content="medias/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="polices/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/dm-serif-display-italique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="medias/video/jardin-haie-affiche.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+/* Avant l'affichage : on note si le navigateur exécute les scripts, et si l'animation d'ouverture doit être jouée
+   (une seule fois par visite, jamais si le visiteur a demandé moins d'animations). Ajouter ?intro à l'adresse la rejoue. */
+(function () {
+  var h = document.documentElement, vue = false;
+  h.classList.add("js");
+  try { vue = sessionStorage.getItem("ep-intro") === "1"; } catch (e) {}
+  if (/[?&]intro\b/.test(location.search)) vue = false;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { vue = true; h.classList.add("calme"); }
+  h.classList.add(vue ? "intro-vue" : "intro-a-jouer");
+  /* Ouvert par double-clic (file://) : Chrome bloque la police locale, on charge une copie intégrée. */
+  if (location.protocol === "file:") document.write('<link rel="stylesheet" href="css/polices-secours.css">');
+})();
+</script>
+<noscript><style>.intro{display:none}</style></noscript>
+</head>
+<body>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ===== Animation d'ouverture : les briques et les feuilles forment le logo, puis l'écran se fend ===== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-volet" id="intro-volet-a"></div>
+  <div class="intro-volet" id="intro-volet-b"></div>
+  <div class="intro-trait" id="intro-trait"></div>
+  <div class="intro-logo">
+    <div class="intro-embleme" id="intro-embleme">
+      <img class="intro-entier" id="intro-entier" src="medias/logo/embleme.webp" width="430" height="490" alt="">
+    </div>
+    <img class="intro-mot" id="intro-mot" src="medias/logo/mot-blanc.webp" width="536" height="150" alt="">
+  </div>
+</div>
+
+<!-- ===== En-tête ===== -->
+<header class="entete" id="entete">
+  <a class="marque" href="#accueil" aria-label="EP SERVICE, retour en haut de la page">
+    <img class="marque-embleme" id="marque-embleme" src="medias/logo/embleme.webp" width="430" height="490" alt="">
+    <img class="marque-mot" src="medias/logo/mot-seul-blanc.webp" width="524" height="71" alt="EP SERVICE">
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="#services">Services</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#methode">Méthode</a>
+    <a href="#zone">Zone</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="tel-entete" data-tel href="tel:+33769851648"><i aria-hidden="true"></i><span class="lecteur">Appeler le </span><span data-t="entreprise.telephone">07 69 85 16 48</span></a>
+  <button class="bouton-menu" id="bouton-menu" type="button" aria-expanded="false" aria-controls="volet-menu">
+    <span class="lecteur">Ouvrir le menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  </button>
+</header>
+
+<!-- ===== Menu plein écran (téléphone et tablette) ===== -->
+<div class="volet-menu" id="volet-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <nav aria-label="Menu principal">
+    <a href="#services">Services</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#methode">Méthode</a>
+    <a href="#zone">Zone d'intervention</a>
+    <a href="#faq">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="volet-menu-bas">
+    <a class="btn btn-plein" href="#contact" data-devis><span data-t="accueil.boutonDevis">Demander un devis</span></a>
+    <a class="btn btn-trait" data-tel href="tel:+33769851648"><span data-t="accueil.boutonAppel">Appeler le</span>&nbsp;<span data-t="entreprise.telephone">07 69 85 16 48</span></a>
+    <p><span data-t="entreprise.horaires">Lundi au samedi, 7 h à 18 h</span></p>
+  </div>
+</div>
+
+<main id="contenu">
+
+  <!-- ===== 1. Accueil ===== -->
+  <section class="hero" id="accueil" aria-labelledby="titre-accueil">
+    <div class="hero-mur" aria-hidden="true"></div>
+    <div class="hero-vegetal" aria-hidden="true">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" tabindex="-1"
+             poster="medias/video/jardin-haie-affiche.webp" data-src="medias/video/jardin-haie.mp4"></video>
+    </div>
+    <div class="hero-ombre" aria-hidden="true"></div>
+    <div class="hero-nervure" aria-hidden="true"></div>
+
+    <!-- Éclats de brique et feuilles (dessinés par outils/fabrique-eclats.js, aux couleurs du logo).
+         --f : hauteur (0 = haut, 1 = bas) ; --dx : écart à droite de la coupe ; --xd : écart au bord droit de l'écran. -->
+    <div class="hero-eclats" aria-hidden="true">
+      <img class="eclat" style="--f:.09;--dx:-1.6rem;--t:4.4rem;--r:-14deg;--prof:.5" src="medias/eclats/brique-1.webp" width="256" height="179" alt="" decoding="async">
+      <img class="eclat" style="--f:.13;--dx:-5.4rem;--t:2.2rem;--r:-40deg;--prof:.4" src="medias/eclats/feuille-1.svg" width="84" height="173" alt="" decoding="async">
+      <img class="eclat" style="--f:.24;--dx:-4.4rem;--t:5.4rem;--r:8deg;--prof:.9;--xm:72cqw;--ym:calc(var(--coupe-g) - 14.5%);--tm:3rem" src="medias/eclats/brique-4.webp" width="256" height="228" alt="" decoding="async">
+      <img class="eclat" style="--f:.355;--dx:1.4rem;--t:3rem;--r:20deg;--prof:.35;--xm:60cqw;--ym:calc(var(--coupe-g) - 8.5%);--tm:1.6rem" src="medias/eclats/gris-2.webp" width="234" height="256" alt="" decoding="async">
+      <img class="eclat" style="--f:.47;--dx:-5.8rem;--t:5.8rem;--r:-6deg;--prof:1.1;--xm:77cqw;--ym:calc(var(--coupe-g) + 4.5%);--tm:3rem" src="medias/eclats/brique-2.webp" width="256" height="208" alt="" decoding="async">
+      <img class="eclat" style="--f:.53;--dx:3.6rem;--t:2.1rem;--r:35deg;--prof:.6;--xm:6cqw;--ym:calc(var(--coupe-g) - 1.5%);--tm:1.3rem" src="medias/eclats/feuille-3.svg" width="94" height="173" alt="" decoding="async">
+      <img class="eclat" style="--f:.635;--dx:.8rem;--t:3.6rem;--r:14deg;--prof:.6;--xm:91cqw;--ym:calc(var(--coupe-g) + 12.5%);--tm:1.5rem" src="medias/eclats/gris-1.webp" width="203" height="256" alt="" decoding="async">
+      <img class="eclat" style="--f:.74;--dx:-3.2rem;--t:4.8rem;--r:-12deg;--prof:.8;--xm:43cqw;--ym:calc(var(--coupe-g) - 12%);--tm:2rem" src="medias/eclats/brique-7.webp" width="256" height="189" alt="" decoding="async">
+      <img class="eclat" style="--f:.80;--dx:5rem;--t:2.6rem;--r:60deg;--prof:.45;--xm:89cqw;--ym:calc(var(--coupe-g) - 8%);--tm:1.4rem" src="medias/eclats/feuille-5.svg" width="76" height="173" alt="" decoding="async">
+      <img class="eclat eclat-flou" style="--f:.875;--dx:1.4rem;--t:6rem;--r:10deg;--prof:1.6" src="medias/eclats/gris-3.webp" width="256" height="226" alt="" decoding="async">
+      <img class="eclat" style="--f:.915;--dx:10.5rem;--t:2.8rem;--r:-25deg;--prof:.7" src="medias/eclats/feuille-2.svg" width="69" height="173" alt="" decoding="async">
+      <img class="eclat eclat--droite" style="--f:.15;--xd:15rem;--t:2rem;--r:70deg;--prof:.6" src="medias/eclats/feuille-6.svg" width="89" height="173" alt="" decoding="async">
+      <img class="eclat eclat--droite" style="--f:.21;--xd:5.5rem;--t:3.6rem;--r:24deg;--prof:.5" src="medias/eclats/brique-5.webp" width="252" height="256" alt="" decoding="async">
+      <img class="eclat eclat--droite" style="--f:.47;--xd:3.4rem;--t:1.9rem;--r:-50deg;--prof:.8" src="medias/eclats/feuille-4.svg" width="62" height="173" alt="" decoding="async">
+      <img class="eclat eclat--droite" style="--f:.78;--xd:9rem;--t:4.2rem;--r:-18deg;--prof:1" src="medias/eclats/brique-8.webp" width="183" height="256" alt="" decoding="async">
+      <img class="eclat eclat--droite" style="--f:.62;--xd:1.6rem;--t:2.6rem;--r:40deg;--prof:.7" src="medias/eclats/gris-4.webp" width="256" height="252" alt="" decoding="async">
+    </div>
+
+    <div class="hero-texte">
+      <h1 class="hero-titre" id="titre-accueil">
+        <span style="--i:0" data-t="accueil.titre.0">Du mur</span>
+        <span style="--i:1" data-t="accueil.titre.1">à abattre</span>
+        <span style="--i:2" data-t="accueil.titre.2">à la haie</span>
+        <span style="--i:3" data-t="accueil.titre.3">à tailler.</span>
+      </h1>
+      <div class="hero-suite">
+        <p class="hero-phrase" data-t="accueil.texte">Démolition, terrassement, évacuation des gravats et des végétaux, entretien des espaces verts : à Lyon et dans ses alentours.</p>
+        <div class="hero-actions" id="hero-actions">
+          <a class="btn btn-plein" href="#contact" data-devis><span data-t="accueil.boutonDevis">Demander un devis</span></a>
+          <a class="btn btn-trait" data-tel href="tel:+33769851648"><span class="large" data-t="accueil.boutonAppel">Appeler le</span><span class="etroit" data-t="accueil.boutonAppelCourt">Appeler</span><span class="large">&nbsp;</span><span class="large" data-t="entreprise.telephone">07 69 85 16 48</span></a>
+        </div>
+        <ul class="hero-infos">
+          <li data-t="entreprise.horaires">Lundi au samedi, 7 h à 18 h</li>
+          <li data-t="entreprise.zone">Lyon et alentours</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="hero-bas" href="#services">
+      <span data-t="accueil.lienSuite">Voir les services</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </a>
+  </section>
+
+  <!-- ===== Bandeau défilant : les cinq prestations, séparées par les éclats du logo ===== -->
+  <div class="bandeau" id="bandeau" aria-hidden="true"></div>
+
+  <!-- ===== 2. Services (les cinq sections sont créées à partir de js/donnees.js) ===== -->
+  <section class="section" id="services" aria-labelledby="titre-services">
+    <header class="tete voir">
+      <h2 class="titre" id="titre-services"><span data-t="services.titre.0">Nos prestations</span> <span data-t="services.titre.1">pour vos travaux.</span></h2>
+      <p class="chapo" data-t="services.texte">Démolition, terrassement, évacuation et espaces verts : cinq prestations, à demander séparément ou ensemble.</p>
+    </header>
+    <div class="prestations" id="liste-services"></div>
+  </section>
+
+  <!-- ===== 3. Réalisations ===== -->
+  <section class="section section--nuit" id="realisations" aria-labelledby="titre-realisations">
+    <header class="tete voir">
+      <h2 class="titre" id="titre-realisations"><span data-t="realisations.titre.0">Le travail,</span> <span data-t="realisations.titre.1">en images.</span></h2>
+      <p class="chapo" data-t="realisations.texte">Des chantiers réalisés par EP SERVICE. Touchez une image pour l'ouvrir en grand.</p>
+    </header>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer les réalisations"></div>
+    <div class="galerie voir" id="galerie"></div>
+  </section>
+
+  <!-- ===== 4. Méthode ===== -->
+  <section class="section" id="methode" aria-labelledby="titre-methode">
+    <header class="tete voir">
+      <h2 class="titre" id="titre-methode"><span data-t="methode.titre.0">Du premier appel</span> <span data-t="methode.titre.1">au terrain dégagé.</span></h2>
+      <p class="chapo" data-t="methode.texte">Quatre étapes, toujours dans le même ordre.</p>
+    </header>
+    <ol class="etapes voir" id="etapes"></ol>
+  </section>
+
+  <!-- ===== 5. Zone d'intervention ===== -->
+  <section class="section section--nuit" id="zone" aria-labelledby="titre-zone">
+    <div class="zone">
+      <figure class="carte voir" id="carte">
+        <div class="carte-cadre">
+          <img src="medias/carte/carte-lyon-960.webp"
+               srcset="medias/carte/carte-lyon-640.webp 640w, medias/carte/carte-lyon-960.webp 960w, medias/carte/carte-lyon-1536.webp 1536w"
+               sizes="(min-width: 900px) 52vw, 100vw" width="1536" height="1152" loading="lazy" decoding="async"
+               alt="Carte de Lyon et de l'ouest lyonnais : Craponne, Tassin-la-Demi-Lune, Francheville, Écully, Villeurbanne, Oullins, Brignais.">
+          <div class="carte-halo" aria-hidden="true"></div>
+          <div class="carte-repere" id="carte-repere"><i aria-hidden="true"></i><span data-t="zone.repere">EP SERVICE, Craponne</span></div>
+        </div>
+        <figcaption>Fond de carte : <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© les contributeurs d'OpenStreetMap</a></figcaption>
+      </figure>
+      <div class="zone-texte voir">
+        <h2 class="titre" id="titre-zone"><span data-t="zone.titre.0">À Craponne,</span> <span data-t="zone.titre.1">et tout autour de Lyon.</span></h2>
+        <p class="chapo apparait" data-t="zone.texte">EP SERVICE est installé à Craponne et intervient dans tout Lyon et ses alentours.</p>
+        <div class="apparait">
+          <h3 class="petit-titre" data-t="zone.titreCommunes">Quelques communes proches</h3>
+          <ul class="communes" id="communes"></ul>
+          <p class="zone-note" data-t="zone.note">Votre commune n'est pas dans la liste ? Appelez : la réponse est immédiate.</p>
+          <a class="btn btn-trait" data-tel href="tel:+33769851648"><span data-t="zone.bouton">Appeler le</span>&nbsp;<span data-t="entreprise.telephone">07 69 85 16 48</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Questions fréquentes ===== -->
+  <section class="section" id="faq" aria-labelledby="titre-faq">
+    <div class="faq">
+      <header class="tete tete--etroite voir">
+        <h2 class="titre" id="titre-faq"><span data-t="faq.titre.0">Les questions</span> <span data-t="faq.titre.1">qu'on nous pose.</span></h2>
+        <p class="chapo apparait">Une autre question ? <a class="lien" href="#contact" data-renseignement>Posez-la avec le formulaire</a>.</p>
+      </header>
+      <div class="faq-liste voir" id="faq-liste"></div>
+    </div>
+  </section>
+
+  <!-- ===== 7. Contact ===== -->
+  <section class="section section--nuit" id="contact" aria-labelledby="titre-contact">
+    <header class="tete voir">
+      <h2 class="titre" id="titre-contact"><span data-t="contact.titre.0">Parlons</span> <span data-t="contact.titre.1">de votre chantier.</span></h2>
+      <p class="chapo" data-t="contact.texte">Un appel est le plus rapide. Sinon, laissez votre demande : EP SERVICE vous rappelle.</p>
+    </header>
+
+    <div class="contact">
+      <!-- Coordonnées cliquables et horaires -->
+      <aside class="coordonnees voir" aria-label="Coordonnées et horaires">
+        <div class="apparait">
+          <p class="coord-etiquette">Téléphone</p>
+          <a class="coord-tel" data-tel href="tel:+33769851648" data-t="entreprise.telephone">07 69 85 16 48</a>
+          <p class="coord-etiquette">WhatsApp</p>
+          <a class="coord-lien" data-whatsapp href="https://wa.me/33769851648" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          <p class="coord-etiquette">E-mail</p>
+          <a class="coord-lien" href="mailto:enzopatrizio692@icloud.com" data-t="entreprise.email">enzopatrizio692@icloud.com</a>
+          <p class="coord-etiquette">Adresse</p>
+          <address class="coord-adresse"><span data-t="entreprise.rue">98 rue du Cimetière</span><br><span data-t="entreprise.codePostal">69290</span> <span data-t="entreprise.ville">Craponne</span></address>
+          <p class="coord-etiquette">Horaires</p>
+          <dl class="horaires" id="horaires"></dl>
+        </div>
+      </aside>
+
+      <!-- Formulaire : il ouvre WhatsApp ou la messagerie du visiteur avec la demande déjà rédigée (voir js/pages.js, section 7) -->
+      <form class="formulaire voir" id="formulaire" novalidate aria-labelledby="titre-contact">
+        <div class="apparait">
+          <p class="form-alerte" id="form-alerte" role="alert" tabindex="-1" hidden></p>
+
+          <fieldset class="type-demande">
+            <legend>Votre demande</legend>
+            <label class="choix"><input type="radio" name="type" value="devis" checked><span>Demande de devis</span></label>
+            <label class="choix"><input type="radio" name="type" value="renseignement"><span>Renseignement</span></label>
+          </fieldset>
+
+          <div class="champs">
+            <div class="champ">
+              <label for="f-nom">Nom</label>
+              <input id="f-nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="e-nom">
+              <p class="erreur" id="e-nom" hidden></p>
+            </div>
+            <div class="champ">
+              <label for="f-prenom">Prénom</label>
+              <input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="e-prenom">
+              <p class="erreur" id="e-prenom" hidden></p>
+            </div>
+            <div class="champ">
+              <label for="f-telephone">Téléphone</label>
+              <input id="f-telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telephone">
+              <p class="erreur" id="e-telephone" hidden></p>
+            </div>
+            <div class="champ">
+              <label for="f-email">E-mail <span class="facultatif">(facultatif)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+              <p class="erreur" id="e-email" hidden></p>
+            </div>
+            <div class="champ pour-devis">
+              <label for="f-prestation">Prestation</label>
+              <select id="f-prestation" name="prestation" required aria-describedby="e-prestation">
+                <option value="">Choisir une prestation</option>
+              </select>
+              <p class="erreur" id="e-prestation" hidden></p>
+            </div>
+            <div class="champ pour-devis">
+              <label for="f-ville">Ville du chantier</label>
+              <input id="f-ville" name="ville" type="text" autocomplete="address-level2" required aria-describedby="e-ville">
+              <p class="erreur" id="e-ville" hidden></p>
+            </div>
+            <div class="champ pour-devis">
+              <label for="f-date">Date souhaitée <span class="facultatif">(facultatif)</span></label>
+              <input id="f-date" name="date" type="date" aria-describedby="e-date">
+              <p class="erreur" id="e-date" hidden></p>
+            </div>
+            <div class="champ pour-devis">
+              <p class="champ-titre">Photos <span class="facultatif">(facultatif)</span></p>
+              <label class="case"><input id="f-photos" name="photos" type="checkbox" aria-describedby="aide-photos"><span>J'ai des photos à envoyer</span></label>
+              <p class="aide" id="aide-photos">Vous les joindrez dans WhatsApp ou dans votre e-mail, juste avant d'envoyer.</p>
+            </div>
+            <div class="champ champ--large">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="5" required aria-describedby="e-message"></textarea>
+              <p class="erreur" id="e-message" hidden></p>
+            </div>
+          </div>
+
+          <div class="consentement">
+            <label><input type="checkbox" id="f-consentement" name="consentement" required aria-describedby="e-consentement">
+              <span>J'accepte que ces informations soient utilisées pour répondre à ma demande. Voir la <a class="lien" href="confidentialite.html">politique de confidentialité</a>.</span></label>
+            <p class="erreur" id="e-consentement" hidden></p>
+          </div>
+
+          <div class="form-bas">
+            <div class="form-envois">
+              <button class="btn btn-plein" type="submit" name="canal" value="whatsapp" id="bouton-whatsapp">Envoyer par WhatsApp</button>
+              <button class="btn btn-trait" type="submit" name="canal" value="email" id="bouton-email">Envoyer par e-mail</button>
+            </div>
+            <p class="form-mention">Tous les champs sont à remplir, sauf ceux marqués « facultatif ». WhatsApp ou votre messagerie s'ouvre avec le message prêt à partir.</p>
+          </div>
+        </div>
+      </form>
+
+      <!-- Affiché à la place du formulaire une fois le message préparé -->
+      <div class="resultat" id="resultat" role="status" tabindex="-1" hidden>
+        <p class="resultat-titre" data-t="contact.pretTitre">Votre message est prêt.</p>
+        <p id="resultat-texte"></p>
+        <p class="resultat-photos" id="resultat-photos" data-t="contact.rappelPhotos" hidden>Pensez à joindre vos photos au message avant de l'envoyer.</p>
+        <dl class="resultat-recap" id="resultat-recap"></dl>
+        <div class="resultat-actions">
+          <a class="btn btn-plein" id="resultat-whatsapp" href="https://wa.me/33769851648" target="_blank" rel="noopener">Rouvrir WhatsApp</a>
+          <a class="btn btn-trait" id="resultat-email" href="mailto:enzopatrizio692@icloud.com">Envoyer plutôt par e-mail</a>
+          <button class="btn btn-trait" type="button" id="bouton-recommencer">Faire une autre demande</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Pied de page ===== -->
+<footer class="pied">
+  <div class="pied-haut">
+    <div class="pied-marque">
+      <img src="medias/logo/logo-blanc.webp" width="1010" height="490" loading="lazy" decoding="async" alt="EP SERVICE : démolition, évacuation, espaces verts">
+      <p data-t="pied.texte">Démolition, terrassement, évacuation et entretien des espaces verts, à Lyon et dans ses alentours.</p>
+    </div>
+    <nav class="pied-colonne" aria-label="Rubriques">
+      <p class="petit-titre">Le site</p>
+      <a href="#services">Services</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#methode">Méthode</a>
+      <a href="#zone">Zone d'intervention</a>
+      <a href="#faq">Questions fréquentes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="pied-colonne" aria-label="Prestations" id="pied-prestations">
+      <p class="petit-titre">Prestations</p>
+    </nav>
+    <div class="pied-colonne">
+      <p class="petit-titre">Contact</p>
+      <a data-tel href="tel:+33769851648" data-t="entreprise.telephone">07 69 85 16 48</a>
+      <a class="pied-email" href="mailto:enzopatrizio692@icloud.com" data-t="entreprise.email">enzopatrizio692@icloud.com</a>
+      <p><span data-t="entreprise.rue">98 rue du Cimetière</span>, <span data-t="entreprise.codePostal">69290</span> <span data-t="entreprise.ville">Craponne</span></p>
+      <p data-t="entreprise.horaires">Lundi au samedi, 7 h à 18 h</p>
+    </div>
+  </div>
+  <div class="pied-bas">
+    <p>© 2026 <span data-t="entreprise.nom">EP SERVICE</span>, <span data-t="entreprise.responsable">Enzo Patrizio</span>, <span data-t="entreprise.statut">EI (entrepreneur individuel)</span>. <span data-t="entreprise.siret">SIRET en attente</span>.</p>
+    <p><a href="mentions-legales.html">Mentions légales</a> <a href="confidentialite.html">Politique de confidentialité</a></p>
+  </div>
+</footer>
+
+<!-- ===== Visionneuse plein écran de la galerie ===== -->
+<dialog class="visionneuse" id="visionneuse" aria-label="Réalisation en plein écran">
+  <div class="visionneuse-scene" id="visionneuse-scene"></div>
+  <div class="visionneuse-bas">
+    <p class="visionneuse-legende" id="visionneuse-legende"></p>
+    <p class="visionneuse-compte" id="visionneuse-compte" aria-live="polite"></p>
+  </div>
+  <button class="visionneuse-bouton visionneuse-prec" id="visionneuse-prec" type="button" aria-label="Image précédente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="visionneuse-bouton visionneuse-suiv" id="visionneuse-suiv" type="button" aria-label="Image suivante">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="visionneuse-bouton visionneuse-fermer" id="visionneuse-fermer" type="button" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</dialog>
+
+<!-- ===== Barre fixe en bas d'écran sur téléphone : l'appel est toujours à portée de pouce ===== -->
+<div class="barre-appel" id="barre-appel">
+  <a class="barre-appel-tel" data-tel href="tel:+33769851648">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span data-t="accueil.boutonAppelCourt">Appeler</span>
+  </a>
+  <a class="barre-appel-devis" href="#contact" data-devis><span data-t="accueil.boutonDevis">Demander un devis</span></a>
+</div>
+
+<noscript><p class="sans-script">Pour afficher tout le site, activez JavaScript dans votre navigateur. Vous pouvez aussi appeler le 07 69 85 16 48.</p></noscript>
+
+<script src="js/donnees.js"></script>
+<script src="js/logo-morceaux.js"></script>
+<script src="js/carte-reperes.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
